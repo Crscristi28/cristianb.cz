@@ -8,20 +8,22 @@ Osobní portfolio web pro freelance full-stack developera. Postavený tak, aby p
 
 ## Funkce
 
-- **Scroll animace** — GSAP + ScrollTrigger s Lenis smooth scroll, ScrollReveal wrapper systém
+- **Scroll animace** — GSAP + ScrollTrigger + ScrollSmoother, ScrollReveal wrapper systém s useGSAP hookem pro automatický cleanup
 - **GitHub contribution heatmap** — vizuální přehled aktivity s animovanými počítadly
-- **Showcase služeb** — crossfade animace mezi službami při scrollu na desktopu
-- **Portfolio** — bento grid s detail stránkami projektů, galeriemi screenshotů a karusely
+- **Showcase služeb** — 3 služby (webové stránky, webové aplikace, AI integrace) s crossfade animací při scrollu na desktopu
+- **Portfolio** — střídavý layout s detail stránkami projektů, galeriemi screenshotů a karusely
 - **5kroková procesní sekce** — interaktivní vizuály pro každý krok vývoje
 - **Kontaktní formulář** — App Check (reCAPTCHA Enterprise), Upstash Redis rate limiting, Zod validace, honeypot, doručení emailu přes Resend
 - **Blog** — technické články s obsahem, bloky kódu, SVG diagramy, terminálové komponenty
 - **Cookie consent** — GDPR kompatibilní s granulárním souhlasem (analytika, marketing)
 - **PWA** — Serwist service worker, offline podpora
-- **View transitions** — crossfade přechody mezi stránkami (View Transitions API)
+- **Hero SSR** — server-renderovaný h1/h2/tlačítka pro SEO, client-side ParticleCanvas a rotující text
 - **Particle canvas** — animované pozadí na hero, pozastavené mimo viewport
 
 ## Výkon a bezpečnost
 
+- **Hero SSR** — statický text renderovaný na serveru, rychlejší FCP/LCP
+- **Lazy loading** — sekce pod foldem načítané přes dynamic imports
 - **Bezpečnostní hlavičky** — HSTS (preload), CSP, X-Frame-Options, X-Content-Type-Options
 - **Rate limiting** — Upstash Redis, 3 req/60s per IP na API routes
 - **App Check** — ověření reCAPTCHA Enterprise tokenu
@@ -30,10 +32,12 @@ Osobní portfolio web pro freelance full-stack developera. Postavený tak, aby p
 
 ## Design
 
-- **Tmavý motiv** — vlastní systém barev s akcentovou oranžovou (#E8712A)
+- **Tmavý motiv** — studená modro-černá paleta (#0A0A12 základ) s gradientovým akcentovým systémem
+- **Gradient systém** — teplý gradient (red→orange→yellow) pro CTA, studený gradient (blue→purple→orange) pro titulky
+- **Pill tlačítka** — rounded-full s gradientovým textem a jemnými bordery
 - **Fonty** — Poppins (nadpisy), Lora (text), JetBrains Mono (kód)
 - **Mobile-first** — plně responzivní, `md:` breakpoint na 768px
-- **Statické glow efekty** — akcentové bordery a stíny na kartách
+- **Design karet** — transparentní pozadí (bg-white/2) s blue-300/15 bordery
 
 ## Tech Stack
 
@@ -41,7 +45,7 @@ Osobní portfolio web pro freelance full-stack developera. Postavený tak, aby p
   <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,firebase&theme=dark&perline=5" />
 </p>
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · GSAP · Lenis · Firebase App Hosting · Upstash Redis · Resend · reCAPTCHA Enterprise
+Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger, ScrollSmoother, useGSAP) · Firebase App Hosting · Upstash Redis · Resend · reCAPTCHA Enterprise
 
 ## Deployment
 
