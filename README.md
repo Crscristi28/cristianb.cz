@@ -8,20 +8,22 @@ Personal portfolio website for a freelance full-stack developer. Built to showca
 
 ## Features
 
-- **Scroll animations** — GSAP + ScrollTrigger with Lenis smooth scroll, ScrollReveal wrapper system
+- **Scroll animations** — GSAP + ScrollTrigger + ScrollSmoother, ScrollReveal wrapper system with useGSAP hook for automatic cleanup
 - **GitHub contribution heatmap** — visual activity overview with animated counters
-- **Service showcase** — crossfade animation between services on desktop scroll
-- **Portfolio** — bento grid with project detail pages, screenshot galleries, and image carousels
+- **Service showcase** — 3 services (websites, web apps, AI integration) with crossfade animation on desktop scroll
+- **Portfolio** — alternating layout with project detail pages, screenshot galleries, and image carousels
 - **5-step process section** — interactive visuals for each development step
 - **Contact form** — App Check (reCAPTCHA Enterprise), Upstash Redis rate limiting, Zod validation, honeypot, email delivery via Resend
 - **Blog** — technical articles with TOC, code blocks, SVG diagrams, terminal components
 - **Cookie consent** — GDPR compliant with granular consent (analytics, marketing)
 - **PWA** — Serwist service worker, offline support
-- **View transitions** — crossfade between pages (View Transitions API)
+- **Hero SSR** — server-rendered h1/h2/buttons for SEO, client-side ParticleCanvas and rotating text
 - **Particle canvas** — animated background on hero, paused when out of viewport
 
 ## Performance & Security
 
+- **Hero SSR** — static text rendered on server, faster FCP/LCP
+- **Lazy loading** — below-fold sections loaded via dynamic imports
 - **Security headers** — HSTS (preload), CSP, X-Frame-Options, X-Content-Type-Options
 - **Rate limiting** — Upstash Redis, 3 req/60s per IP on API routes
 - **App Check** — reCAPTCHA Enterprise token verification
@@ -30,10 +32,12 @@ Personal portfolio website for a freelance full-stack developer. Built to showca
 
 ## Design
 
-- **Dark theme** — custom color system with accent orange (#E8712A)
+- **Dark theme** — cool blue-black palette (#0A0A12 base) with gradient accent system
+- **Gradient system** — warm gradient (red→orange→yellow) for CTAs, cool gradient (blue→purple→orange) for titles
+- **Pill buttons** — rounded-full with gradient text and subtle borders
 - **Fonts** — Poppins (headings), Lora (body), JetBrains Mono (code)
 - **Mobile-first** — fully responsive, `md:` breakpoint at 768px
-- **Static glow effects** — accent borders and shadows on cards
+- **Card design** — transparent backgrounds (bg-white/2) with blue-300/15 borders
 
 ## Tech Stack
 
@@ -41,7 +45,7 @@ Personal portfolio website for a freelance full-stack developer. Built to showca
   <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,firebase&theme=dark&perline=5" />
 </p>
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · GSAP · Lenis · Firebase App Hosting · Upstash Redis · Resend · reCAPTCHA Enterprise
+Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger, ScrollSmoother, useGSAP) · Firebase App Hosting · Upstash Redis · Resend · reCAPTCHA Enterprise
 
 ## Deployment
 
